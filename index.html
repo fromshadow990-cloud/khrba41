@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة كهرباء 41</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Cairo','sans-serif']},colors:{navy:'#123f8c',deep:'#0c2c66',gold:'#ee9320',leaf:'#1f7a4d',brick:'#c0392b'}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style type="text/tailwindcss">
+.card{@apply bg-white rounded-2xl border border-slate-200 p-5 shadow-sm}
+.btn{@apply inline-block rounded-xl px-4 py-2 font-semibold bg-navy text-white transition hover:-translate-y-0.5 hover:shadow-lg active:scale-95}
+.gold{@apply bg-gold}
+.inp{@apply w-full rounded-xl border border-slate-300 px-3 py-2 bg-white text-slate-900}
+h2{@apply text-2xl font-extrabold text-white bg-gradient-to-l from-navy to-blue-600 rounded-xl px-4 py-2 shadow-lg shadow-blue-900/30 mb-4;text-shadow:0 2px 4px rgba(0,0,0,.45)}
+h1{text-shadow:0 3px 6px rgba(12,44,102,.3)}
+body{font-size:18px}
+.text-sm{font-size:1rem!important;font-weight:600}
+.text-slate-500{color:#1e293b!important}
+</style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-900">
+
+<section id="gate">
+  <div class="bg-deep text-white text-sm flex flex-wrap justify-between gap-2 px-4 py-2">
+    <a href="tel:+249963174956" dir="ltr">+249 96 317 4956</a>
+    <div class="flex gap-4"><button data-scroll="login">ادخل الباسويرد</button><a data-wa="نسيت باسورد المنصة" target="_blank">هل نسيت الباسورد؟</a></div>
+  </div>
+  <div class="grid md:grid-cols-2 md:min-h-[90vh]">
+    <div id="login" class="flex items-center justify-center p-5">
+      <form id="loginForm" class="card w-full max-w-md space-y-3 text-center">
+        <img src="logo.png" alt="الشعار" class="h-24 mx-auto">
+        <h1 class="text-2xl font-extrabold text-navy">دفعة_41_كهرباء</h1>
+        <div class="grid grid-cols-2 gap-1 bg-slate-100 rounded-xl p-1">
+          <button type="button" id="tabS" class="btn">طالب</button><button type="button" id="tabA" class="rounded-xl font-semibold">أدمن</button>
+        </div>
+        <input id="email" type="email" class="inp hidden" placeholder="بريد الأدمن" dir="ltr">
+        <input id="pass" type="password" class="inp" placeholder="ادخل الباسويرد" required>
+        <button class="btn gold w-full">دخول للمنصة</button>
+        <p id="err" class="text-brick text-sm" role="alert"></p>
+        <a data-wa="نسيت باسورد المنصة" target="_blank" class="block text-navy underline">هل نسيت الباسورد؟</a>
+        <button type="button" data-scroll="contact" class="text-leaf font-semibold">التسجيل والقبول</button>
+      </form>
+    </div>
+    <div class="bg-gradient-to-br from-navy to-deep text-white flex flex-col items-center justify-center text-center p-8">
+      <p>جامعة السودان للعلوم والتكنولوجيا</p>
+      <h2 class="!text-white !text-4xl md:!text-5xl my-4">بوابة الدفعة 41</h2>
+      <p class="text-gold text-lg max-w-md">موقع إلكتروني يساعد طلبة الدفعة في الظروف الحاصلة بالجامعة وصعوبة الوصول للمحاضرات والملفات وما يحتاجه كل منا.</p>
+      <p class="mt-6 border border-white/30 rounded-xl px-4 py-2">خاص بدفعة هندسة الكهرباء</p>
+    </div>
+  </div>
+  <div id="contact" class="max-w-xl mx-auto p-5 text-center">
+    <h2>التسجيل والقبول</h2>
+    <p class="mb-3">أرسل اسمك ورقمك الجامعي للدعم الفني، الجيلي "سايكو"، لتستلم كلمة سر الدفعة.</p>
+    <a class="btn !bg-leaf" target="_blank" data-wa="أريد التسجيل في منصة كهرباء 41. الاسم:        الرقم الجامعي: ">سجّل عبر واتساب</a>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <header class="bg-white border-b sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 p-3">
+      <a href="#home" class="flex items-center gap-2 font-extrabold text-navy ml-auto"><img src="logo.png" alt="" class="h-12">منصة_كهرباء_41</a>
+      <nav id="nav" class="flex flex-wrap gap-1 text-sm font-semibold">
+        <a href="#home">الصفحة الرئيسية</a><a href="#course">المقرر</a><a href="#news">أخبار الدفعة</a><a href="#committee">اللجنة</a><a href="#admin" id="adminLink" class="hidden !text-gold">لوحة الأدمن</a>
+      </nav>
+      <button id="out" class="text-brick text-sm">خروج</button>
+    </div>
+  </header>
+  <main class="max-w-6xl mx-auto p-4 grid gap-5 lg:grid-cols-2 items-start">
+    <div data-page="home" class="lg:col-span-2 grid grid-cols-3 gap-2 text-center">
+      <a href="#course" class="btn">المقرر</a><a href="#news" class="btn gold">الأخبار</a><a href="#committee" class="btn !bg-leaf">اللجنة</a>
+    </div>
+    <div data-page="home course" class="lg:col-span-2"><h2>المقرر</h2><div id="courses" class="grid gap-4 md:grid-cols-2 items-start"></div></div>
+
+    <div data-page="home committee" class="card"><h2>اللجنة التنسيقية</h2><div id="team" class="space-y-2"></div>
+      <h2 class="mt-5">السناير المسؤولين عن المحاضرات</h2><div id="seniors" class="space-y-2"></div></div>
+    <div data-page="home committee" class="card"><h2>إحصائيات كفاءة اللجنة</h2><div id="stats" class="space-y-3"></div>
+      </div>
+
+    <div data-page="home news" class="card lg:col-span-2"><h2>أخبار وأنشطة وإعلانات الدفعة</h2><div id="news" class="space-y-3"></div></div>
+
+    <div data-page="course news" class="card lg:col-span-2"><h2>التعليقات والأسئلة</h2>
+      <form id="cform" class="space-y-2"><input name="name" class="inp" placeholder="اسمك" required maxlength="40"><textarea name="text" class="inp" placeholder="سؤالك أو تعليقك" required maxlength="500"></textarea><button class="btn">إرسال التعليق</button></form>
+      <div id="comments" class="mt-4 space-y-2"></div></div>
+
+    <div data-page="admin" class="card lg:col-span-2"><h2>لوحة تحكم الأدمن</h2>
+      <form id="aform" class="space-y-2">
+        <div class="grid grid-cols-2 gap-2"><a class="btn !bg-brick text-center" target="_blank" href="https://www.youtube.com/upload">رفع فيديو من الهاتف</a><a class="btn !bg-leaf text-center" target="_blank" href="https://drive.google.com/drive/my-drive">رفع ملف من الهاتف</a></div>
+        <p class="text-sm">بعد الرفع انسخ رابط المشاركة والصقه هنا.</p>
+        <select name="kind" class="inp"><option value="lectures">محاضرة (YouTube)</option><option value="files">ملف PDF (Google Drive)</option><option value="news">خبر أو إعلان</option><option value="stats">مؤشر كفاءة (%)</option></select>
+        <label class="block font-semibold">المقرر (للمحاضرات وملفات PDF)<select name="course" class="inp"></select></label>
+        <input name="title" class="inp" placeholder="العنوان" required>
+        <input name="link" class="inp" placeholder="رابط YouTube أو Drive" dir="auto">
+        <textarea name="text" class="inp" placeholder="التفاصيل، أو التصنيف (تمرين / متابعة)، أو نسبة المؤشر من 0 إلى 100"></textarea>
+        <button class="btn gold">نشر</button>
+      </form><p class="text-sm mt-3">للحذف: اضغط «حذف» بجانب العنصر في صفحته.</p></div>
+  </main>
+  <footer class="bg-deep text-white mt-8">
+    <div class="max-w-6xl mx-auto p-5 grid md:grid-cols-2 gap-5">
+      <div><img src="logo.png" alt="" class="h-20 mb-2"><p class="font-extrabold">منصة كهرباء 41</p>
+        <p class="my-2">الدعم الفني ومشاركة رأيك: الجيلي "سايكو"</p><a class="btn !bg-leaf" target="_blank" data-wa="رأيي في الموقع: ">واتساب الدعم</a></div>
+      <iframe title="خريطة الجامعة" loading="lazy" class="w-full h-52 rounded-xl" src="https://maps.google.com/maps?q=Sudan+University+of+Science+and+Technology+Khartoum&output=embed"></iframe>
+    </div>
+  </footer>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,setPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,deleteDoc,doc,setDoc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ====== ضع مفاتيح مشروعك هنا ======
+const firebaseConfig={
+  apiKey:"AIzaSyDJ0S1EoEtDMt1QcaXZDTDxAMF6USe1-_Y",
+  authDomain:"gayli-7cc98.firebaseapp.com",
+  projectId:"gayli-7cc98",
+  appId:"1:968708680973:web:9a097af816043238715444"
+};
+const STUDENT_EMAIL="algaylisajero@gmail.com";
+const ADMINS=["fromshadow990@gmail.com","admin2@kahraba41.app","admin3@kahraba41.app","admin4@kahraba41.app","admin5@kahraba41.app"];
+// ==================================
+const demo=firebaseConfig.apiKey.startsWith("PUT");
+let auth,db,isAdmin=false,adminTab=false,subs=[],open="";
+if(!demo){const a=initializeApp(firebaseConfig);auth=getAuth(a);db=getFirestore(a)}
+const $=id=>document.getElementById(id), all=s=>document.querySelectorAll(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const safe=u=>/^https:\/\//i.test(u||"")?esc(u):"#";
+const wa=(n,t="")=>`https://wa.me/${n}?text=${encodeURIComponent(t)}`;
+all("[data-wa]").forEach(a=>a.href=wa("249963174956",a.dataset.wa));
+all("[data-scroll]").forEach(b=>b.onclick=()=>{$(b.dataset.scroll).scrollIntoView({behavior:"smooth"});if(b.dataset.scroll=="login")$("pass").focus()});
+
+const person=([n,r,p])=>`<div class="flex justify-between items-center gap-2 border rounded-xl p-3"><div><b>${n}</b><div class="text-sm text-slate-500">${r}</div></div><div class="flex gap-1"><a class="btn text-sm" href="tel:+${p}">اتصال</a><a class="btn !bg-leaf text-sm" target="_blank" href="${wa(p)}">واتساب</a></div></div>`;
+$("team").innerHTML=[["محمد الحسين","الليدر","249113718354"],["زرياب","نائب الليدر","249114730368"],["شهاب الدين","الأمين الثقافي","249112652360"],["الجيلي","الأمين المالي","249963174956"]].map(person).join("");
+$("seniors").innerHTML=[['أحمد "سنوبي"',"سنير إداري","249908098849"],['بشير "كبشة"',"سنير تدريس","249964664700"]].map(person).join("");
+
+const data={lectures:[],files:[],news:[],comments:[],stats:[]};
+const COURSES=["الرسم الهندسي","الحسبان","الاستاتيك","أعمال الورش","الفيزياء"];
+$("aform").course.innerHTML=COURSES.map(c=>`<option>${c}</option>`).join("");
+const del=(k,x)=>isAdmin?`<button class="text-brick text-sm underline" data-del="${k}/${x.id}">حذف</button>`:"";
+const bar=(label,p,c="bg-navy")=>`<div class="flex justify-between text-sm"><span>${label}</span><b>${p}%</b></div><div class="h-2 bg-slate-200 rounded"><div class="h-2 rounded ${c}" style="width:${p}%"></div></div>`;
+const yt=u=>(String(u).match(/(?:youtu\.be\/|v=|embed\/|live\/|shorts\/)([\w-]{11})/)||[])[1];
+const view={
+ lectures:x=>`<div>${yt(x.link)?`<iframe class="w-full aspect-video rounded-xl" allowfullscreen src="https://www.youtube.com/embed/${yt(x.link)}"></iframe>`:""}<b>${esc(x.title)}</b><p class="text-sm">${esc(x.text)}</p>${del("lectures",x)}</div>`,
+ files:x=>`<div class="flex flex-wrap justify-between gap-2 border rounded-xl p-3"><div><b>${esc(x.title)}</b><p class="text-sm">${esc(x.text)}</p>${del("files",x)}</div><a class="btn gold self-center" target="_blank" rel="noopener" href="${safe(x.link)}">تحميل PDF</a></div>`,
+ news:x=>`<article class="border rounded-xl p-4"><b>${esc(x.title)}</b><p class="whitespace-pre-line">${esc(x.text)}</p>${x.link?`<a class="text-navy underline" target="_blank" href="${safe(x.link)}">عرض التفاصيل</a> `:""}${del("news",x)}</article>`,
+ comments:x=>`<div class="bg-slate-100 rounded-xl p-3"><b>${esc(x.name)}</b><p>${esc(x.text)}</p>${del("comments",x)}</div>`,
+ stats:x=>`<div>${bar(esc(x.title),Math.min(100,Math.max(0,parseInt(x.text)||0)),"bg-leaf")}${del("stats",x)}</div>`
+};
+const empty='<p class="text-sm">لا يوجد محتوى منشور بعد.</p>';
+const courseBtn=(c,k,label,color)=>`<button class="btn ${color} ${open==c+"|"+k?"ring-4 ring-blue-300":""}" data-open="${c}|${k}">${label}</button>`;
+function drawCourses(){$("courses").innerHTML=COURSES.map(c=>{const[oc,k]=open.split("|");
+  return `<div class="card"><h3 class="text-xl font-extrabold text-deep mb-3 drop-shadow-md">${c}</h3><div class="grid grid-cols-2 gap-2">${courseBtn(c,"lectures","المحاضرات","")}${courseBtn(c,"files","PDF","gold")}</div>${oc==c?`<div class="mt-4 space-y-4">${data[k].filter(x=>x.course==c).map(view[k]).join("")||empty}</div>`:""}</div>`}).join("")}
+function draw(key){for(const k of key?[key]:Object.keys(data)){if(view[k]&&k!="lectures"&&k!="files")$(k).innerHTML=data[k].map(view[k]).join("")||empty;else drawCourses()}}
+$("courses").onclick=e=>{const o=e.target.dataset.open;if(o){open=open==o?"":o;drawCourses()}};
+
+const add=async(k,v,id)=>{if(demo){data[k].unshift({...v,id:id||String(Date.now())});return draw()}
+  v.at=serverTimestamp();return id?setDoc(doc(db,k,id),v):addDoc(collection(db,k),v)};
+function enter(admin){isAdmin=admin;$("gate").classList.add("hidden");$("app").classList.remove("hidden");$("adminLink").classList.toggle("hidden",!admin);
+  if(!demo)subs=Object.keys(data).map(k=>onSnapshot(collection(db,k),s=>{data[k]=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));draw(k)},e=>alert("تعذر تحميل البيانات ("+k+"): "+e.code)));
+  draw();route()}
+function leave(){subs.forEach(f=>f());subs=[];isAdmin=false;$("app").classList.add("hidden");$("gate").classList.remove("hidden")}
+function route(){let p=location.hash.slice(1)||"home";if(!["home","course","news","committee","admin"].includes(p)||(p=="admin"&&!isAdmin))p="home";
+  all("[data-page]").forEach(e=>e.classList.toggle("hidden",!e.dataset.page.split(" ").includes(p)));
+  all("#nav a").forEach(a=>{const on=a.hash=="#"+p;a.classList.add("px-2","py-1","rounded-lg");a.classList.toggle("bg-blue-100",on);a.classList.toggle("text-navy",on)});scrollTo(0,0)}
+onhashchange=route;
+
+const tab=a=>{adminTab=a;$("email").classList.toggle("hidden",!a);$("tabA").className=a?"btn":"rounded-xl font-semibold";$("tabS").className=a?"rounded-xl font-semibold":"btn"};
+$("tabA").onclick=()=>tab(true);$("tabS").onclick=()=>tab(false);
+$("loginForm").onsubmit=async e=>{e.preventDefault();$("err").textContent="";
+  const email=adminTab?$("email").value.trim().toLowerCase():STUDENT_EMAIL;
+  if(demo)return enter(adminTab);
+  try{await setPersistence(auth,browserSessionPersistence);await signInWithEmailAndPassword(auth,email,$("pass").value);$("pass").value=""  }catch(x){$("err").textContent="تعذر الدخول: "+x.code}};
+$("out").onclick=()=>demo?leave():signOut(auth);
+if(!demo)await setPersistence(auth,browserSessionPersistence);
+if(!demo)onAuthStateChanged(auth,u=>u?enter(ADMINS.includes(u.email)):leave());
+else $("err").textContent="وضع المعاينة: لم يتم ربط Firebase بعد، أي كلمة تدخلك ولا يُحفظ شيء.";
+
+const fail=()=>alert("لم تتم العملية. تحقق من الصلاحيات والاتصال.");
+$("cform").onsubmit=e=>{e.preventDefault();const f=e.target;add("comments",Object.fromEntries(new FormData(f))).then(()=>f.reset(),fail)};
+$("aform").onsubmit=e=>{e.preventDefault();const f=e.target,{kind,...v}=Object.fromEntries(new FormData(f));
+  if(kind=="lectures"&&!yt(v.link))return alert("رابط YouTube غير صحيح");
+  if(kind=="files"&&!/^https:\/\//.test(v.link))return alert("ضع رابط Drive يبدأ بـ https");
+  add(kind,v).then(()=>{f.reset();alert("تم النشر")},fail)};
+document.onclick=e=>{const p=e.target.dataset?.del;if(!p||!confirm("تأكيد الحذف؟"))return;const[k,id]=p.split("/");
+  if(demo){data[k]=data[k].filter(x=>x.id!=id);draw()}else deleteDoc(doc(db,k,id)).catch(fail)};
+</script>
+</body></html>
