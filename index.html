@@ -17,6 +17,7 @@ body{font-size:18px}
 .text-sm{font-size:1rem!important;font-weight:600}
 .text-slate-500{color:#1e293b!important}
 </style>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="font-sans bg-slate-50 text-slate-900">
 
@@ -28,12 +29,13 @@ body{font-size:18px}
   <div class="grid md:grid-cols-2 md:min-h-[90vh]">
     <div id="login" class="flex items-center justify-center p-5">
       <form id="loginForm" class="card w-full max-w-md space-y-3 text-center">
-        <img src="logo.png" alt="الشعار" class="h-24 mx-auto">
+        <img src="assets/img/logo.png" alt="الشعار" class="h-24 mx-auto">
         <h1 class="text-2xl font-extrabold text-navy">دفعة_41_كهرباء</h1>
         <div class="grid grid-cols-2 gap-1 bg-slate-100 rounded-xl p-1">
           <button type="button" id="tabS" class="btn">طالب</button><button type="button" id="tabA" class="rounded-xl font-semibold">أدمن</button>
         </div>
         <input id="email" type="email" class="inp hidden" placeholder="بريد الأدمن" dir="ltr">
+        <input id="uni" class="inp" inputmode="numeric" placeholder="الرقم الجامعي (للمسجلين ذاتياً)"><a href="register.html" class="block text-navy font-bold underline">طالب جديد؟ أنشئ حسابك</a>
         <input id="pass" type="password" class="inp" placeholder="ادخل الباسويرد" required>
         <button class="btn gold w-full">دخول للمنصة</button>
         <p id="err" class="text-brick text-sm" role="alert"></p>
@@ -58,7 +60,7 @@ body{font-size:18px}
 <div id="app" class="hidden">
   <header class="bg-white border-b sticky top-0 z-10">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center gap-2 p-3">
-      <a href="#home" class="flex items-center gap-2 font-extrabold text-navy ml-auto"><img src="logo.png" alt="" class="h-12">منصة_كهرباء_41</a>
+      <a href="#home" class="flex items-center gap-2 font-extrabold text-navy ml-auto"><img src="assets/img/logo.png" alt="" class="h-12">منصة_كهرباء_41</a>
       <nav id="nav" class="flex flex-wrap gap-1 text-sm font-semibold">
         <a href="#home">الصفحة الرئيسية</a><a href="#course">المقرر</a><a href="#news">أخبار الدفعة</a><a href="#committee">اللجنة</a><a href="#admin" id="adminLink" class="hidden !text-gold">لوحة الأدمن</a>
       </nav>
@@ -96,7 +98,7 @@ body{font-size:18px}
   </main>
   <footer class="bg-deep text-white mt-8">
     <div class="max-w-6xl mx-auto p-5 grid md:grid-cols-2 gap-5">
-      <div><img src="logo.png" alt="" class="h-20 mb-2"><p class="font-extrabold">منصة كهرباء 41</p>
+      <div><img src="assets/img/logo.png" alt="" class="h-20 mb-2"><p class="font-extrabold">منصة كهرباء 41</p>
         <p class="my-2">الدعم الفني ومشاركة رأيك: الجيلي "سايكو"</p><a class="btn !bg-leaf" target="_blank" data-wa="رأيي في الموقع: ">واتساب الدعم</a></div>
       <iframe title="خريطة الجامعة" loading="lazy" class="w-full h-52 rounded-xl" src="https://maps.google.com/maps?q=Sudan+University+of+Science+and+Technology+Khartoum&output=embed"></iframe>
     </div>
@@ -116,7 +118,7 @@ const firebaseConfig={
   appId:"1:968708680973:web:9a097af816043238715444"
 };
 const STUDENT_EMAIL="algaylisajero@gmail.com";
-const ADMINS=["fromshadow990@gmail.com","admin2@kahraba41.app","admin3@kahraba41.app","admin4@kahraba41.app","admin5@kahraba41.app"];
+const ADMINS=["fromshadow990@gmail.com"];
 // ==================================
 const demo=firebaseConfig.apiKey.startsWith("PUT");
 let auth,db,isAdmin=false,adminTab=false,subs=[],open="";
@@ -148,7 +150,7 @@ const view={
 const empty='<p class="text-sm">لا يوجد محتوى منشور بعد.</p>';
 const courseBtn=(c,k,label,color)=>`<button class="btn ${color} ${open==c+"|"+k?"ring-4 ring-blue-300":""}" data-open="${c}|${k}">${label}</button>`;
 function drawCourses(){$("courses").innerHTML=COURSES.map(c=>{const[oc,k]=open.split("|");
-  return `<div class="card"><h3 class="text-xl font-extrabold text-deep mb-3 drop-shadow-md">${c}</h3><div class="grid grid-cols-2 gap-2">${courseBtn(c,"lectures","المحاضرات","")}${courseBtn(c,"files","PDF","gold")}</div>${oc==c?`<div class="mt-4 space-y-4">${data[k].filter(x=>x.course==c).map(view[k]).join("")||empty}</div>`:""}</div>`}).join("")}
+  return `<div class="card"><h3 class="text-xl font-extrabold text-deep mb-3 drop-shadow-md">${c}</h3><div class="grid grid-cols-2 gap-2">${courseBtn(c,"lectures","المحاضرات","")}${courseBtn(c,"files","PDF","gold")}</div>${oc==c?`<div class="mt-4 space-y-4">${data[k].filter(x=>x.course==c).map(view[k]).join("")||(k=="lectures"&&window.saikoEmpty?saikoEmpty():empty)}</div>`:""}</div>`}).join("")}
 function draw(key){for(const k of key?[key]:Object.keys(data)){if(view[k]&&k!="lectures"&&k!="files")$(k).innerHTML=data[k].map(view[k]).join("")||empty;else drawCourses()}}
 $("courses").onclick=e=>{const o=e.target.dataset.open;if(o){open=open==o?"":o;drawCourses()}};
 
@@ -166,7 +168,7 @@ onhashchange=route;
 const tab=a=>{adminTab=a;$("email").classList.toggle("hidden",!a);$("tabA").className=a?"btn":"rounded-xl font-semibold";$("tabS").className=a?"rounded-xl font-semibold":"btn"};
 $("tabA").onclick=()=>tab(true);$("tabS").onclick=()=>tab(false);
 $("loginForm").onsubmit=async e=>{e.preventDefault();$("err").textContent="";
-  const email=adminTab?$("email").value.trim().toLowerCase():STUDENT_EMAIL;
+  const email=adminTab?$("email").value.trim().toLowerCase():($("uni").value.trim()?$("uni").value.trim()+"@students.kahraba41.app":STUDENT_EMAIL);
   if(demo)return enter(adminTab);
   try{await setPersistence(auth,browserSessionPersistence);await signInWithEmailAndPassword(auth,email,$("pass").value);$("pass").value=""  }catch(x){$("err").textContent="تعذر الدخول: "+x.code}};
 $("out").onclick=()=>demo?leave():signOut(auth);
@@ -183,4 +185,5 @@ $("aform").onsubmit=e=>{e.preventDefault();const f=e.target,{kind,...v}=Object.f
 document.onclick=e=>{const p=e.target.dataset?.del;if(!p||!confirm("تأكيد الحذف؟"))return;const[k,id]=p.split("/");
   if(demo){data[k]=data[k].filter(x=>x.id!=id);draw()}else deleteDoc(doc(db,k,id)).catch(fail)};
 </script>
+<script src="assets/js/data.js"></script><script src="assets/js/layout.js"></script>
 </body></html>
