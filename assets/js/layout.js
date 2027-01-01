@@ -1,9 +1,10 @@
 (function () {
   const cfg = window.KHRBA41_DATA || {};
+  const assets = cfg.assets || {};
   const brandName = cfg.brandName || "منصة كهرباء 41";
   const developerName = cfg.developerName || "الجيلي (سايكو)";
   const waNumber = String(cfg.whatsappNumber || "249963174000").replace(/[^\d]/g, "");
-  const saikoAvatar = (cfg.assets && cfg.assets.saikoAvatar) || "assets/img/saiko-avatar.png";
+  const saikoAvatar = assets.saikoAvatar || "assets/saiko-avatar.png";
   const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent("السلام عليكم سايكو، عندي استفسار في منصة كهرباء 41")}`;
 
   const navLinks = [
@@ -89,10 +90,18 @@
     });
   }
 
+  function applyPageAssets() {
+    const logoUrl = assets.logo || "assets/logo.png";
+    document.querySelectorAll('img[data-asset="logo"]').forEach((img) => {
+      img.src = logoUrl;
+    });
+  }
+
   function init() {
     injectNavbar();
     injectFooter();
     injectSaikoWidget();
+    applyPageAssets();
   }
 
   if (document.readyState === "loading") {
