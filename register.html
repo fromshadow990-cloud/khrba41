@@ -1,2 +1,213 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تسجيل طالب جديد | منصة كهرباء 41</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css"><link rel="manifest" href="manifest.json"></head>
-<body data-nav><main class="page"><h1>تسجيل طالب جديد</h1><form id="f" class="box"></form></main><script src="assets/js/data.js"></script><script src="assets/js/layout.js"></script><script type="module" src="assets/js/profile-form.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل طالب جديد | منصة كهرباء 41</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font-size: 0.95rem; background: #fff; color: var(--text);
+    }
+    textarea { min-height: 78px; resize: vertical; }
+    .avatar-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px; border-radius: 12px; border: 1px dashed var(--border); background: #f8fafc;
+    }
+    .avatar-preview {
+      width: 60px; height: 60px; border-radius: 50%;
+      object-fit: cover; background: #e2e8f0; flex-shrink: 0;
+    }
+    .status-msg { margin-top: 12px; font-size: 0.9rem; font-weight: 700; }
+    .status-msg.ok { color: var(--ok); }
+    .status-msg.err { color: var(--err); }
+    .auth-links { margin-top: 14px; text-align: center; font-size: 0.9rem; }
+    .auth-links a { color: var(--primary); font-weight: 800; text-decoration: none; }
+    @media (max-width: 560px) { .grid-form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-nav>
+  <main class="page">
+    <h1>تسجيل طالب جديد</h1>
+
+    <form id="registerForm" class="box">
+      <div class="grid-form">
+        <div class="full">
+          <label for="fullName">الاسم الكامل *</label>
+          <input id="fullName" type="text" required placeholder="مثال: أحمد محمد علي" />
+        </div>
+
+        <div>
+          <label for="studentId">الرقم الجامعي *</label>
+          <input id="studentId" type="text" required placeholder="مثال: 202611225468" />
+        </div>
+
+        <div>
+          <label for="gender">النوع *</label>
+          <select id="gender" required>
+            <option value="">اختر النوع</option>
+            <option value="male">ذكر</option>
+            <option value="female">أنثى</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="email">البريد الإلكتروني *</label>
+          <input id="email" type="email" required placeholder="name@example.com" />
+        </div>
+
+        <div>
+          <label for="phone">رقم التواصل (واتساب)</label>
+          <input id="phone" type="tel" placeholder="+249..." />
+        </div>
+
+        <div>
+          <label for="password">كلمة المرور *</label>
+          <input id="password" type="password" required minlength="6" placeholder="6 أحرف على الأقل" />
+        </div>
+
+        <div>
+          <label for="residence">مكان السكن</label>
+          <input id="residence" type="text" placeholder="المدينة / الحي أو السكن الجامعي" />
+        </div>
+
+        <div>
+          <label for="hobbies">الهوايات</label>
+          <input id="hobbies" type="text" placeholder="كرة قدم، جري، قراءة..." />
+        </div>
+
+        <div>
+          <label for="talents">المواهب</label>
+          <input id="talents" type="text" placeholder="رسم، شعر، برمجة، تصميم..." />
+        </div>
+
+        <div class="full">
+          <label for="bio">نبذة شخصية</label>
+          <textarea id="bio" placeholder="سطرين أو ثلاثة تعرّف فيها بنفسك للدفعة..."></textarea>
+        </div>
+
+        <div class="full">
+          <label for="avatarInput">صورة شخصية (تُضغط تلقائياً)</label>
+          <div class="avatar-row">
+            <img id="avatarPreview" class="avatar-preview" src="assets/img/saiko-avatar.png" alt="معاينة الصورة" onerror="this.style.display='none'" />
+            <input id="avatarInput" type="file" accept="image/*" />
+          </div>
+        </div>
+      </div>
+
+      <button id="submitBtn" class="btn" type="submit" style="width:100%;margin-top:16px;">إتمام التسجيل</button>
+      <div id="statusMsg" class="status-msg"></div>
+
+      <div class="auth-links">
+        لديك حساب بالفعل؟ <a href="index.html">تسجيل الدخول</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // استبدل القيم التالية ببيانات مشروع Firebase الخاص بك
+    const firebaseConfig = {
+      apiKey: "PUT_YOUR_API_KEY",
+      authDomain: "PUT_YOUR_AUTH_DOMAIN",
+      projectId: "PUT_YOUR_PROJECT_ID",
+      storageBucket: "PUT_YOUR_STORAGE_BUCKET",
+      messagingSenderId: "PUT_YOUR_SENDER_ID",
+      appId: "PUT_YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let compressedAvatarBase64 = "";
+
+    async function compressImage(file, maxSize = 240, quality = 0.72) {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(maxSize / bitmap.width, maxSize / bitmap.height, 1);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", quality);
+    }
+
+    const avatarInput = document.getElementById("avatarInput");
+    const avatarPreview = document.getElementById("avatarPreview");
+    avatarInput.addEventListener("change", async () => {
+      const file = avatarInput.files?.[0];
+      if (!file) return;
+      compressedAvatarBase64 = await compressImage(file);
+      avatarPreview.src = compressedAvatarBase64;
+      avatarPreview.style.display = "block";
+    });
+
+    const form = document.getElementById("registerForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "جاري إنشاء الحساب...";
+      submitBtn.disabled = true;
+
+      const payload = {
+        fullName: document.getElementById("fullName").value.trim(),
+        studentId: document.getElementById("studentId").value.trim(),
+        gender: document.getElementById("gender").value,
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        residence: document.getElementById("residence").value.trim(),
+        hobbies: document.getElementById("hobbies").value.trim(),
+        talents: document.getElementById("talents").value.trim(),
+        bio: document.getElementById("bio").value.trim(),
+        avatarBase64: compressedAvatarBase64,
+        role: "student",
+        permissions: {
+          courses: false,
+          news: false,
+          comments: false,
+          complaints: false,
+          studentsStats: false
+        },
+        createdAt: serverTimestamp()
+      };
+
+      const password = document.getElementById("password").value;
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, payload.email, password);
+        await setDoc(doc(db, "users", cred.user.uid), {
+          uid: cred.user.uid,
+          ...payload
+        });
+
+        statusMsg.className = "status-msg ok";
+        statusMsg.textContent = "تم التسجيل بنجاح! جاري تحويلك...";
+        setTimeout(() => { window.location.href = "index.html"; }, 1200);
+      } catch (err) {
+        statusMsg.className = "status-msg err";
+        statusMsg.textContent = "تعذر التسجيل: " + (err?.message || "تحقق من إعدادات Firebase");
+        submitBtn.disabled = false;
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
